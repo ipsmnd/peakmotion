@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | PeakMotion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="account">
+<div id="site-header"></div>
+<section class="page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active">Account</li></ol></nav>
+    <h1>My Account</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <!-- Login / Register -->
+    <div id="authBox">
+      <div class="auth-card">
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="nav-item flex-fill"><button class="nav-link active w-100" data-bs-toggle="tab" data-bs-target="#loginTab" type="button">Sign In</button></li>
+          <li class="nav-item flex-fill"><button class="nav-link w-100" data-bs-toggle="tab" data-bs-target="#registerTab" type="button">Create Account</button></li>
+        </ul>
+        <div class="tab-content p-4">
+          <div class="tab-pane fade show active" id="loginTab">
+            <form id="loginForm" novalidate>
+              <div class="mb-3"><label class="form-label" for="loginEmail">Email</label><input type="email" class="form-control pm" id="loginEmail" autocomplete="email"><div class="invalid-feedback">Enter a valid email.</div></div>
+              <div class="mb-2"><label class="form-label" for="loginPass">Password</label><div class="pass-wrap"><input type="password" class="form-control pm" id="loginPass" autocomplete="current-password"><button type="button" class="toggle-pass" aria-label="Show password"><i class="bi bi-eye"></i></button></div></div>
+              <div class="d-flex justify-content-between small mb-3"><label><input type="checkbox" class="form-check-input me-1"> Remember me</label><a href="#" class="link-lime">Forgot password?</a></div>
+              <div class="alert alert-danger py-2 small" id="loginMsg" style="display:none"></div>
+              <button class="btn btn-lime w-100">Sign In</button>
+            </form>
+          </div>
+          <div class="tab-pane fade" id="registerTab">
+            <form id="registerForm" novalidate>
+              <div class="mb-3"><label class="form-label" for="regName">Full name</label><input class="form-control pm" id="regName" autocomplete="name"><div class="invalid-feedback">Enter your name.</div></div>
+              <div class="mb-3"><label class="form-label" for="regEmail">Email</label><input type="email" class="form-control pm" id="regEmail" autocomplete="email"><div class="invalid-feedback">Enter a valid email.</div></div>
+              <div class="mb-3"><label class="form-label" for="regPass">Password</label><div class="pass-wrap"><input type="password" class="form-control pm" id="regPass" autocomplete="new-password"><button type="button" class="toggle-pass" aria-label="Show password"><i class="bi bi-eye"></i></button></div><small class="text-muted-light">At least 6 characters.</small></div>
+              <div class="mb-3"><label class="form-label" for="regPass2">Confirm password</label><input type="password" class="form-control pm" id="regPass2" autocomplete="new-password"><div class="invalid-feedback">Passwords do not match.</div></div>
+              <div class="alert alert-warning py-2 small" id="regMsg" style="display:none"></div>
+              <button class="btn btn-lime w-100">Create Account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <p class="text-center small text-muted-light mt-3">Demo login: accounts are saved only in this browser.</p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" style="display:none">
+      <div class="d-flex align-items-center gap-3 mb-4 flex-wrap">
+        <div class="avatar"><i class="bi bi-person"></i></div>
+        <div class="flex-grow-1"><h3 class="fw-bold mb-0">Hi, <span id="dashName"></span></h3><small class="text-muted-light" id="dashEmail"></small></div>
+        <button class="btn btn-outline-light btn-pill" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Sign Out</button>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-4"><div class="stat-card"><b id="statOrders">0</b><small>Orders</small></div></div>
+        <div class="col-4"><div class="stat-card"><b id="statWish">0</b><small>Wishlist</small></div></div>
+        <div class="col-4"><div class="stat-card"><b id="statSpent">$0</b><small>Total spent</small></div></div>
+      </div>
+      <div class="co-card">
+        <h5><i class="bi bi-receipt text-lime"></i> Order History</h5>
+        <div id="ordersList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>
